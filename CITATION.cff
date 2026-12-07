@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Se este trabalho foi útil, cite-o usando os metadados abaixo."
+title: "Programação Orientada a Objetos I"
+type: software
+authors:
+  - family-names: "Rocha de Andrade"
+    given-names: "Pedro Henrique"
+repository-code: "https://github.com/pedroiff0/programacao-orientada-a-objetos"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-07"
+abstract: "Códigos em Java das aulas e atividades de POO I (IFF)."

@@ -1,0 +1,8 @@
+bin/
+*.class
+*.zip
+.metadata/
+.DS_Store
+Professor/
+PedroHProvaA1/
+entregas/
