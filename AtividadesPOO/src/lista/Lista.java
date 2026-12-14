@@ -1,26 +1,27 @@
 package lista;
 
+//generics: <T> passando o tipo pois new ArrayList<Pessoa> passsa pessoa como tipo
 public class Lista<T> {
 
-    private T[] elementos;
-    private int quantidade;
+    private T[] elementos; 
+    private int quantidade; 
 
-    @SuppressWarnings("unchecked")
     public Lista(int capacidade) {
         if (capacidade <= 0) {
             throw new IllegalArgumentException("Capacidade inválida: " + capacidade);
         }
-        this.elementos = (T[]) new Object[capacidade];
+        T[] ts = (T[]) new Object[capacidade]; // poderia ter iniciado aqui: (T[]) new Object[10];
+		this.elementos = ts; // pra compilar e evitar a observação do pdf
         this.quantidade = 0;
     }
 
     public Lista() {
-        this(10);
+        this(10); // to iniciando o tamanho minimo em 10 
     }
 
     private void garantirCapacidade() {
         if (quantidade == elementos.length) {
-            int novaCapacidade = Math.max(elementos.length + 1, elementos.length + elementos.length / 2);
+            int novaCapacidade = elementos.length * 2;
             elementos = java.util.Arrays.copyOf(elementos, novaCapacidade);
         }
     }
@@ -96,17 +97,5 @@ public class Lista<T> {
         T anterior = elementos[index];
         elementos[index] = element;
         return anterior;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        for (int i = 0; i < quantidade; i++) {
-            if (i > 0) {
-                sb.append(", ");
-            }
-            sb.append(elementos[i]);
-        }
-        return sb.append("]").toString();
     }
 }
